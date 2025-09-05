@@ -1,0 +1,35 @@
+namespace Sistema
+{
+    public class CargaDatosCadeteria
+    {
+        public static Cadeteria LeerArchivoCadeteria(string nombreArchivo)
+        {
+            try
+            {
+                using (StreamReader sr = new(nombreArchivo))
+                {
+                    string linea = sr.ReadLine(); // suponiendo que solo hay 1 línea
+                    if (linea != null)
+                    {
+                        string[] datos = linea.Split(",");
+                        if (long.TryParse(datos[1], out long telefono))
+                        {
+                            return new Cadeteria(datos[0], telefono, new List<Cadete>());
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Error al convertir el teléfono: {datos[1]}");
+                            return null;
+                        }
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"Error al leer archivo {nombreArchivo}: {e.Message}");
+            }
+
+            return null;
+        }
+    }
+}
