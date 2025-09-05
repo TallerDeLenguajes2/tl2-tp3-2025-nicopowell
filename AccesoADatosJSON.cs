@@ -21,9 +21,8 @@ public class AccesoADatosJSON : IAccesoADatos
 
             return cadeteria;
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Console.WriteLine($"Error al leer archivos JSON: {e.Message}");
             return null;
         }
     }

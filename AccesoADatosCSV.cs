@@ -18,13 +18,11 @@ public class AccesoADatosCSV : IAccesoADatos
                     }
                     else
                     {
-                        Console.WriteLine($"Error al convertir el teléfono: {datos[1]}");
                         return null;
                     }
                 }
             }
 
-            // cargar cadetes
             List<Cadete> cadetes = new();
             using (StreamReader sr = new(archivoCadetes))
             {
@@ -36,18 +34,13 @@ public class AccesoADatosCSV : IAccesoADatos
                     {
                         cadetes.Add(new Cadete(id, datos[1], datos[2], telefono));
                     }
-                    else
-                    {
-                        Console.WriteLine($"Error al convertir datos del cadete: {string.Join(",", datos)}");
-                    }
                 }
             }
-
             cadeteria.ListadoCadetes = cadetes;
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Console.WriteLine($"Error al leer archivos CSV: {e.Message}");
+
         }
 
         return cadeteria;

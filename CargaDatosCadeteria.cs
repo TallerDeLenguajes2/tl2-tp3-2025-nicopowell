@@ -18,15 +18,14 @@ namespace Sistema
                         }
                         else
                         {
-                            Console.WriteLine($"Error al convertir el teléfono: {datos[1]}");
                             return null;
                         }
                     }
                 }
             }
-            catch (Exception e)
+            catch (Exception)
             {
-                Console.WriteLine($"Error al leer archivo {nombreArchivo}: {e.Message}");
+
             }
 
             return null;

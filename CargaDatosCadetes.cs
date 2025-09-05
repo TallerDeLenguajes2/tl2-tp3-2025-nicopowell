@@ -16,16 +16,11 @@ public class CargaDatosCadetes
                         Cadete cadete = new(id, datos[1], datos[2], telefono);
                         cadetes.Add(cadete);
                     }
-                    else
-                    {
-                        Console.WriteLine($"Error al convertir datos del cadete: {string.Join(",", datos)}");
-                    }
                 }
             }
         }
-        catch (Exception e)
+        catch (Exception )
         {
-            Console.WriteLine($"Error al leer archivo {nombreArchivo}: {e.Message}");
         }
 
         return cadetes;
